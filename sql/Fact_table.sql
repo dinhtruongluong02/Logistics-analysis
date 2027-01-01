@@ -1,3 +1,4 @@
+DROP VIEW IF EXISTS delivery_fact;
 CREATE VIEW delivery_fact AS
 SELECT e.event_id, e.trip_id, e.load_id, e.event_type, e.facility_id, f.facility_name, f.facility_type,
   DATE(e.scheduled_datetime) AS scheduled_date, l.customer_id, l.route_id,
@@ -9,13 +10,14 @@ FROM delivery_events e JOIN loads l ON l.load_id = e.load_id
 LEFT JOIN facilities f ON f.facility_id = e.facility_id;
 
 
+DROP VIEW IF EXISTS trip_fact;
 CREATE VIEW trip_fact AS
 SELECT t.trip_id, t.load_id, t.truck_id, t.dispatch_date, l.customer_id,
   l.route_id, l.booking_type, t.actual_distance_miles,
   ROUND(l.revenue + l.fuel_surcharge + l.accessorial_charges, 2) AS total_revenue,
   ROUND(t.fuel_gallons_used * pm.price_per_gallon, 2) AS est_fuel_cost,
-  ROUND((l.revenue + l.fuel_surcharge + l.accessorial_charges)
-   - (t.fuel_gallons_used * pm.price_per_gallon), 2) AS margin_after_fuel
+  (ROUND(l.revenue + l.fuel_surcharge + l.accessorial_charges,2) - 
+   ROUND(t.fuel_gallons_used * pm.price_per_gallon, 2)) AS margin_after_fuel
 FROM trips t
 JOIN loads l ON l.load_id = t.load_id
 LEFT JOIN(
