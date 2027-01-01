@@ -108,7 +108,7 @@ Distance Band = SWITCH(TRUE(),
 ---
 
 ## Limitations
-* The dataset is synthetic, so several breakdowns (booking type, facility type, month) show almost no variation.
+* The dataset appears to be synthetic, so several breakdowns (booking type, facility type, month) show almost no variation.
 * Fuel cost per trip is an estimate, and fuel cost per mile is similar on every route partly because all routes use the same monthly fuel price.
 * There is no driver pay, depreciation or insurance in the data, so profitability is shown as margin after fuel, not net profit.
 
