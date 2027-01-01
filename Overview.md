@@ -45,21 +45,21 @@ The 7 analytical tables is used in the SQL transformation.
 // Revenue and cost (trip_fact)
 Total Revenue = SUM (trip_fact[total_revenue])
 
-Revenue per Mile = DIVIDE ([Total Revenue], SUM ( trip_fact[actual_distance_miles]))
+Revenue per Mile = DIVIDE([Total Revenue], SUM ( trip_fact[actual_distance_miles]))
 
 Fuel Cost per Mile =
 DIVIDE(SUM(trip_fact[est_fuel_cost]), SUM (trip_fact[actual_distance_miles]))
 
 // ratio of totals, not an average of trip-level percentages
 Margin after Fuel pct =
-DIVIDE (SUM(trip_fact[margin_after_fuel]), [Total Revenue])
+DIVIDE(SUM(trip_fact[margin_after_fuel]), [Total Revenue])
 
 // Service (delivery_fact)
 On-Time Delivery =
-CALCULATE (AVERAGE(delivery_fact[is_on_time]), delivery_fact[event_type] = "Delivery")
+CALCULATE(AVERAGE(delivery_fact[is_on_time]), delivery_fact[event_type] = "Delivery")
 
 On-Time Pickup =
-CALCULATE (AVERAGE(delivery_fact[is_on_time]), delivery_fact[event_type] = "Pickup")
+CALCULATE(AVERAGE(delivery_fact[is_on_time]), delivery_fact[event_type] = "Pickup")
 
 // Calculated columns
 Delay Bucket = SWITCH(TRUE(),
