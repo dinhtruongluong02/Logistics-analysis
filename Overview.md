@@ -105,3 +105,10 @@ Distance Band = SWITCH(TRUE(),
 * Do not rely on fuel prices to protect margin. The margin improvement came from cheaper fuel and can reverse; review price per mile on the lowest-priced long routes, where most revenue is earned.
 * Review rates on the bottom routes in the route table (for example Charlotte - Denver at $1.70 per mile) against the network average of $2.45.
 
+---
+
+## Limitations
+* The dataset is synthetic, so several breakdowns (booking type, facility type, month) show almost no variation.
+* Fuel cost per trip is an estimate, and fuel cost per mile is similar on every route partly because all routes use the same monthly fuel price.
+* There is no driver pay, depreciation or insurance in the data, so profitability is shown as margin after fuel, not net profit.
+
