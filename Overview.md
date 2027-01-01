@@ -32,6 +32,8 @@ The 7 analytical tables is used in the SQL transformation.
 * The two views are kept separate on purpose: every trip has exactly two events, so joining them and summing revenue would double it.
 * There are 0 duplication keys and 0 orphan records among tables used to make fact tables (loads, trips and delivery_events).
 * On-time flag falls under +/- 2 hour window (only 11 of 170,820 rows differ, due to rounding to seconds).
+* Fuel cost is calculated by gallons used on the trip x the average price per gallon of that month. The monthly price is total fuel cost ÷ total gallons bought in that month, so larger purchases weigh more.
+
 ### Data model in PowerBI
 * Star schema with two fact tables (`trip_fact`, `delivery_fact`) and shared dimensions (`Date`, `routes`, `customers`, `facilities`). All relationships are one-to-many from dimension to fact, single filter direction. The two fact tables are not linked directly; they meet through the shared dimensions. Measures are kept in a separate _Measures table.
 
