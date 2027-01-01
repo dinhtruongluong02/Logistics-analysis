@@ -10,7 +10,7 @@ The company has contracts with 200 customers across 58 routes. Management board 
 * Is fuel cost under control, and what drives the margin after fuel?
 
 ## Data
-The 12 source CSV files were consolidated into 7 analytical tables used in the SQL transformation.
+The 7 analytical tables is used in the SQL transformation.
 
 | Table | Content & Key Fields |
 | :--- | :--- |
