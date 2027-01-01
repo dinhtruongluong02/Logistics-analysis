@@ -43,7 +43,7 @@ The 7 analytical tables is used in the SQL transformation.
 
 ```dax
 // Revenue and cost (trip_fact)
-Total Revenue = SUM (trip_fact[total_revenue])
+Total Revenue = SUM(trip_fact[total_revenue])
 
 Revenue per Mile = DIVIDE([Total Revenue], SUM(trip_fact[actual_distance_miles]))
 
@@ -54,7 +54,7 @@ DIVIDE(SUM(trip_fact[est_fuel_cost]), SUM(trip_fact[actual_distance_miles]))
 Margin after Fuel pct =
 DIVIDE(SUM(trip_fact[margin_after_fuel]), [Total Revenue])
 
-// Service (delivery_fact)
+// Service(delivery_fact)
 On-Time Delivery =
 CALCULATE(AVERAGE(delivery_fact[is_on_time]), delivery_fact[event_type] = "Delivery")
 
