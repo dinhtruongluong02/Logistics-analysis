@@ -45,10 +45,10 @@ The 7 analytical tables is used in the SQL transformation.
 // Revenue and cost (trip_fact)
 Total Revenue = SUM (trip_fact[total_revenue])
 
-Revenue per Mile = DIVIDE([Total Revenue], SUM ( trip_fact[actual_distance_miles]))
+Revenue per Mile = DIVIDE([Total Revenue], SUM(trip_fact[actual_distance_miles]))
 
 Fuel Cost per Mile =
-DIVIDE(SUM(trip_fact[est_fuel_cost]), SUM (trip_fact[actual_distance_miles]))
+DIVIDE(SUM(trip_fact[est_fuel_cost]), SUM(trip_fact[actual_distance_miles]))
 
 // ratio of totals, not an average of trip-level percentages
 Margin after Fuel pct =
