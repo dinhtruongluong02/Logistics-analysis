@@ -18,9 +18,9 @@ SELECT t.trip_id, t.load_id, t.truck_id, t.dispatch_date, l.customer_id,
    - (t.fuel_gallons_used * pm.price_per_gallon), 2) AS margin_after_fuel
 FROM trips t
 JOIN loads l ON l.load_id = t.load_id
-LEFT JOIN (
+LEFT JOIN(
   SELECT DATE_FORMAT(purchase_date, '%Y-%m-01') AS month_start,
-         SUM(total_cost) / SUM(gallons) AS price_per_gallon
+         SUM(total_cost)/SUM(gallons) AS price_per_gallon
   FROM fuel_purchases
   GROUP BY DATE_FORMAT(purchase_date, '%Y-%m-01')
 ) pm ON pm.month_start = DATE_FORMAT(t.dispatch_date, '%Y-%m-01')
